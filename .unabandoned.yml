@@ -6,6 +6,37 @@ upstream:
   repo: nodejs/string_decoder
   reason: "frozen since 2019 at 1.3.0; the repo tracks a Node 8 era snapshot and its issues go unanswered"
 
+  # Upstream commits looked at, so the drift report stops re-reporting them and
+  # a genuinely new commit stands out.
+  reviewed:
+    - sha: 7bbeebe4
+      decision: declined
+      note: >-
+        corrects the repository URL in package.json; this fork's points at itself
+    - sha: 6909775f
+      decision: declined
+      note: >-
+        replaces Travis with GitHub Actions workflows; CI here is the shared
+        reusable workflows, and the test/common helpers it patches are not carried
+    - sha: e687b05b
+      decision: declined
+      note: >-
+        removes a stale npm run ci script this fork does not have
+    - sha: 060430f9
+      decision: declined
+      note: >-
+        replaces babel-polyfill with core-js in test/common, which this fork does
+        not carry
+    - sha: ffd1eebf
+      decision: declined
+      note: >-
+        upstream's 1.4.0 version bump; releases here come from release-please
+    - sha: e2d15665
+      decision: declined
+      note: >-
+        drops tap for the plain node test runner; this fork already tests on
+        node:test
+
 summary: >-
   Node core's StringDecoder, which turns a series of buffers into strings
   without splitting multi-byte characters apart, packaged for userland and the
